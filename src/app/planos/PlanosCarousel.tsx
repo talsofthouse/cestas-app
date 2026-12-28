@@ -11,7 +11,7 @@ const visual = {
   PREMIUM: { icon: Crown, label: "Gestão completa", surface: "bg-white border-[#d8c59c]", header: "bg-[#21362b] text-white", tag: "bg-[#f7e6bc] text-[#493714]", button: "bg-[#243d30] text-white hover:bg-[#152c20]" },
 } as const;
 
-export default function PlanosCarousel() {
+export default function PlanosCarousel({ contratacaoOnline = false }: { contratacaoOnline?: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLElement | null)[]>([]);
   const [active, setActive] = useState(0);
@@ -93,7 +93,7 @@ export default function PlanosCarousel() {
                     </li>
                   ))}
                 </ul>
-                <Link href={`/contratar?plano=${codigo}&ciclo=${ciclo}`} aria-label={`Contratar plano ${plano.nomeComercial}`}  className={`mt-6 flex min-h-12 items-center justify-center gap-2 rounded-[13px] px-3 text-center text-[13px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176f3c] ${v.button}`}>Contratar agora <ArrowRight size={16} className="shrink-0"/></Link>
+                {contratacaoOnline ? <Link href={`/contratar?plano=${codigo}&ciclo=${ciclo}`} aria-label={`Contratar plano ${plano.nomeComercial}`}  className={`mt-6 flex min-h-12 items-center justify-center gap-2 rounded-[13px] px-3 text-center text-[13px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176f3c] ${v.button}`}>Contratar agora <ArrowRight size={16} className="shrink-0"/></Link> : <a href="https://talsofthouse.com.br" target="_blank" rel="noopener noreferrer" aria-label={`Consultar contratação do plano ${plano.nomeComercial}`} className={`mt-6 flex min-h-12 items-center justify-center gap-2 rounded-[13px] px-3 text-center text-[13px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176f3c] ${v.button}`}>Consultar contratação <ArrowRight size={16} className="shrink-0"/></a>}
               </div>
             </article>
           );
