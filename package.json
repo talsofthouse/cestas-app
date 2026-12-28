@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "prebuild": "node scripts/validar-codificacao-utf8.mjs"
+    "prebuild": "node scripts/validar-codificacao-utf8.mjs && node scripts/validar-cobranca-config.mjs"
   },
   "dependencies": {
     "@e965/xlsx": "^0.20.3",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Sparkles } from "lucide-react";
 import PlanosCarousel from "./PlanosCarousel";
+import { cobrancaHabilitada } from "@/lib/cobranca/mercadopago";
 
 export const metadata = {
   title: "Planos Cestas APP | Básico, Pro e Profissional",
@@ -31,12 +32,12 @@ export default function PlanosPage() {
             Escolha o plano que acompanha sua operação, do controle diário à gestão executiva.
           </p>
         </section>
-        <PlanosCarousel />
+        <PlanosCarousel contratacaoOnline={cobrancaHabilitada() || process.env.VERCEL_ENV === "preview"} />
         <aside className="mx-auto mt-8 flex max-w-[760px] items-start gap-3 rounded-[18px] border border-[#dce7df] bg-white/80 p-4 sm:mt-10 sm:p-5">
           <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#e7f2e9] text-[#176f3c]"><ShieldCheck size={22}/></div>
           <div className="min-w-0">
             <h2 className="text-sm font-bold text-[#234a32]">A mesma plataforma, em todos os planos</h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#506357] sm:text-[13px]">Segurança e isolamento de dados em todos os planos. Os valores são mensais. Quantidade de usuários e demais condições comerciais são definidos na contratação.</p>
+            <p className="mt-1 text-xs leading-relaxed text-[#506357] sm:text-[13px]">Segurança e isolamento de dados em todos os planos. No anual, pague 10 mensalidades e tenha 12 meses de acesso. Quantidade de usuários e demais condições comerciais são definidos na contratação.</p>
           </div>
         </aside>
         <footer className="mt-7 text-center text-[11px] font-medium text-[#607267]">Desenvolvido por <strong className="font-extrabold tracking-[.08em] text-[#174b31]">TAL SOFTHOUSE</strong></footer>

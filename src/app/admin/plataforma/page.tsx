@@ -263,7 +263,8 @@ export default async function PlataformaPage() {
           </KpiGrid>
         </Hero>
 
-        <div className="mt-4">
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link href="/admin/plataforma/contratacoes" className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[16px] border border-emerald-200 bg-white px-5 text-[12px] font-black text-emerald-800 shadow-sm">Contratações online</Link>
           <Link href="/admin/plataforma/planos" className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[16px] border border-emerald-200 bg-white px-5 text-[12px] font-black text-emerald-800 shadow-sm">
             <ShieldCheck size={17}/> Gerenciar planos Básico, Pro e Premium
           </Link>

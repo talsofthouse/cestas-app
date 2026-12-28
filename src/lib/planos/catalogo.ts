@@ -72,3 +72,11 @@ export function obterPlano(codigo: unknown) {
 // Migração comercial progressiva: empresas preexistentes permanecem Premium.
 // Limites de usuários seguem o contrato individual já registrado na empresa.
 // O catálogo não executa cobrança nem bloqueia movimentações por conta própria.
+
+export type CicloCobranca = "mensal" | "anual";
+export function precoCobranca(codigo: PlanoCodigo, ciclo: CicloCobranca): number {
+  return PLANOS[codigo].mensalidadeCentavos * (ciclo === "anual" ? 10 : 1);
+}
+export function formatarPrecoCobranca(codigo: PlanoCodigo, ciclo: CicloCobranca): string {
+  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(precoCobranca(codigo, ciclo) / 100);
+}
