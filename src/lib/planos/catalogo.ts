@@ -2,6 +2,8 @@ export const PLANOS = {
   BASICO: {
     codigo: "BASICO",
     nome: "Básico",
+    nomeComercial: "Básico",
+    mensalidadeCentavos: 4990,
     descricao: "Venda, entrega e controle de estoque em uma operação enxuta.",
     publico: "Pequenos distribuidores iniciando a gestão digital",
     destaque: false,
@@ -17,6 +19,8 @@ export const PLANOS = {
   PRO: {
     codigo: "PRO",
     nome: "Pro",
+    nomeComercial: "Pro",
+    mensalidadeCentavos: 12000,
     descricao: "Rastreabilidade e produtividade para equipes em crescimento.",
     publico: "Empresas com entregadores, rotas e volume operacional maior",
     destaque: true,
@@ -33,6 +37,8 @@ export const PLANOS = {
   PREMIUM: {
     codigo: "PREMIUM",
     nome: "Premium",
+    nomeComercial: "Profissional",
+    mensalidadeCentavos: 20000,
     descricao: "Gestão executiva, inteligência financeira e auditoria.",
     publico: "Operações que exigem governança e análises aprofundadas",
     destaque: false,
@@ -53,6 +59,10 @@ export const ORDEM_PLANOS: PlanoCodigo[] = ["BASICO", "PRO", "PREMIUM"];
 
 export function planoValido(valor: unknown): valor is PlanoCodigo {
   return typeof valor === "string" && Object.prototype.hasOwnProperty.call(PLANOS, valor);
+}
+
+export function formatarMensalidade(codigo: PlanoCodigo): string {
+  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(PLANOS[codigo].mensalidadeCentavos / 100);
 }
 
 export function obterPlano(codigo: unknown) {

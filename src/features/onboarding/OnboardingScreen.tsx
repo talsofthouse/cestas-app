@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import LoginScreen from "@/features/auth/LoginScreen";
+import { formatarMensalidade } from "@/lib/planos/catalogo";
 
 const slides = [
   {
@@ -82,7 +83,7 @@ export default function OnboardingScreen() {
           </button>
         </header>
 
-        <div className="px-6 pt-2"><Link href="/planos" className="inline-flex items-center gap-2 text-[12px] font-bold text-emerald-800 underline decoration-emerald-300 underline-offset-4">Conheça os planos Básico, Pro e Premium</Link></div>
+        <div className="px-6 pt-2"><Link href="/planos" className="inline-flex items-center gap-2 text-[12px] font-bold text-emerald-800 underline decoration-emerald-300 underline-offset-4">Conheça os planos a partir de {formatarMensalidade("BASICO")}/mês</Link></div>
 
         <section className="flex flex-1 flex-col px-6 pb-6">
           <div className="relative mt-3 flex min-h-[330px] flex-1 items-center justify-center overflow-hidden rounded-[36px] border border-white/90 bg-[linear-gradient(145deg,#eef7f0_0%,#dff0e4_100%)] px-6 py-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
