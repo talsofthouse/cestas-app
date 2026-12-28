@@ -1,7 +1,7 @@
 import { createHmac, randomUUID } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { PLANOS, planoValido, precoCobranca } from "@/lib/planos/catalogo";
-import { cobrancaHabilitada, json, mp, SITE_COBRANCA } from "@/lib/cobranca/mercadopago";
+import { cobrancaHabilitada, json, mp, SITE_COBRANCA, vendedorAutenticado } from "@/lib/cobranca/mercadopago";
 
 type Pix = { id?: number; point_of_interaction?: { transaction_data?: { qr_code?: string; qr_code_base64?: string } } };
 type Sub = { id?: string; init_point?: string };
@@ -32,8 +32,7 @@ export async function POST(req: Request) {
     const { data: saved, error: savedError } = await admin.from("cestas_cobranca_pedidos").select("valor_centavos,meses").eq("id",id).single();
     if (savedError || saved?.valor_centavos !== amount || saved?.meses !== months) throw new Error("Preço divergente no banco");
     // Valida a conta do vendedor antes de criar qualquer cobrança.
-    const seller = await mp<{ id: number }>("/users/me");
-    if (String(seller.id) !== process.env.MP_COLLECTOR_ID) throw new Error("Conta de vendedor divergente");
+    await vendedorAutenticado();
     const label = "Cestas APP - " + PLANOS[plano].nomeComercial + " - " + ciclo;
     const ref = "cestas:" + id;
     if (metodo === "pix") {

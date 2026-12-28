@@ -1,5 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/admin";
-import { assinaturaValida, cobrancaHabilitada, idPedido, json, mp } from "@/lib/cobranca/mercadopago";
+import { assinaturaValida, cobrancaHabilitada, idPedido, json, mp, vendedorAutenticado } from "@/lib/cobranca/mercadopago";
 
 type Payment = { id: number; status: string; transaction_amount: number; currency_id: string; collector_id: number; external_reference?: string; date_approved?: string; date_last_updated?: string; metadata?: { preapproval_id?: string } };
 type Subscription = { id: string; external_reference?: string; status: string };
@@ -37,7 +37,7 @@ export async function POST(req: Request) {
       if (error) throw error;
       return json({ ok: true });
     } else return json({ ok: true });
-    if (!pagamento || !pagamento.id || String(pagamento.collector_id) !== process.env.MP_COLLECTOR_ID || pagamento.currency_id !== "BRL") return json({ ok: true });
+    if (!pagamento || !pagamento.id || String(pagamento.collector_id) !== await vendedorAutenticado() || pagamento.currency_id !== "BRL") return json({ ok: true });
     if (subId) {
       const sub = await mp<Subscription>("/preapproval/" + subId);
       const ref = idPedido(sub.external_reference);

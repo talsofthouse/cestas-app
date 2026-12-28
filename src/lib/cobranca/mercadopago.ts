@@ -9,7 +9,7 @@ export const idPedido = (ref: unknown) => typeof ref === "string" && ref.startsW
 export function cobrancaHabilitada() {
   return process.env.CESTAS_BILLING_ENABLED === "true" &&
     Boolean(process.env.MP_ACCESS_TOKEN && process.env.MP_WEBHOOK_SECRET &&
-      process.env.MP_COLLECTOR_ID && process.env.SUPABASE_SECRET_KEY &&
+      process.env.SUPABASE_SECRET_KEY &&
       process.env.NEXT_PUBLIC_SUPABASE_URL);
 }
 
@@ -21,6 +21,18 @@ export async function mp<T>(path: string, method = "GET", body?: unknown, key?: 
   });
   if (!res.ok) throw new Error("Mercado Pago HTTP " + res.status);
   return await res.json() as T;
+}
+
+// The authenticated merchant is authoritative. An optional configured pin is checked if supplied.
+export async function vendedorAutenticado(): Promise<string> {
+  const seller = await mp<{ id: number | string }>("/users/me");
+  const id = String(seller.id);
+  if (!/^\d{1,20}$/.test(id) || (typeof seller.id === "number" && !Number.isSafeInteger(seller.id))) {
+    throw new Error("ID do vendedor inválido");
+  }
+  const pin = process.env.MP_COLLECTOR_ID;
+  if (pin && id !== pin) throw new Error("Conta de vendedor divergente");
+  return id;
 }
 
 export function assinaturaValida(req: Request, id: string) {
