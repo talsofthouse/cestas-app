@@ -13,3 +13,9 @@
 6. Somente depois da validação, configurar variáveis de produção e `CESTAS_BILLING_ENABLED=true` e publicar. Nenhuma cobrança se esse switch ou os segredos estiverem ausentes. A página pública mantém o estado de configuração até liberação.
 
 A publicação com `CESTAS_BILLING_ENABLED` ausente preserva o CTA de consulta no site público. A compilação executa verificação de leitura quando as credenciais estão configuradas: vendedor autenticado no Mercado Pago e acesso REST à tabela de pedidos; não imprime chaves nem inicia cobranças. É proibido ativar até concluir a homologação de pagamentos.
+
+## Continuidade — 28/12/2026
+- PR #3: commit funcional `a4fa0499696bbed86506a71c568a436e1695fb7e`, deployment Preview `dpl_9brdNR28J1ky53BFJyHk9sDu5rsD` READY. GET /planos, /contratar?plano=BASICO&ciclo=anual e /api/cobranca/webhook retornaram HTTP 200; a contratação anual exibiu R$ 499,00 e o webhook retornou ok=true. Esses checks não comprovam pagamento real.
+- Vercel: MP_ACCESS_TOKEN, MP_WEBHOOK_SECRET, SUPABASE_SECRET_KEY presentes como segredos em produção; CESTAS_BILLING_ENABLED ausente. Não copiar valores, não repetir cadastro de chaves. MP_COLLECTOR_ID deixou de ser obrigatório.
+- Etapa atual: publicação técnica com cobrança desligada e CTA de consulta preservado; ler somente os resultados de `[cestas-billing]` do build de produção. Não habilitar sem homologação do provedor e da assinatura do webhook.
+- Pendências após conectividade: ambiente de teste isolado (credenciais de teste, retorno e notificações), homologação Pix/cartão e eventos reais/simulados, condições comerciais e ativação deliberada. Provisão de novos clientes permanece manual, pelo Super Admin. Não executar cobranças reais de teste nem migrar novamente o banco. Sem monitoramento automático.
