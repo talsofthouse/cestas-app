@@ -1,7 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { cobrancaHabilitada, json, UUID } from "@/lib/cobranca/mercadopago";
 
-export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   if (!cobrancaHabilitada()) return json({ error: "Consulta de pagamento indisponível." }, 503);
   const id = new URL(req.url).searchParams.get("pedido") || "";

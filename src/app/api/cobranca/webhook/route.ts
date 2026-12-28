@@ -1,8 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { assinaturaValida, cobrancaHabilitada, idPedido, json, mp } from "@/lib/cobranca/mercadopago";
 
-export const dynamic = "force-dynamic";
-export const runtime = "nodejs";
 type Payment = { id: number; status: string; transaction_amount: number; currency_id: string; collector_id: number; external_reference?: string; date_approved?: string; date_last_updated?: string; metadata?: { preapproval_id?: string } };
 type Subscription = { id: string; external_reference?: string; status: string };
 type Authorized = { preapproval_id?: string; payment?: { id?: number } };

@@ -1,13 +1,19 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { requirePlatformAdminAal2 } from "@/lib/auth/platform-security";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { obterPlano } from "@/lib/planos/catalogo";
 
-export const dynamic = "force-dynamic";
 const brl = (n: number) => new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(n/100);
 const dt = (v: string | null) => v ? new Date(v).toLocaleString("pt-BR",{timeZone:"America/Fortaleza"}) : "—";
 
-export default async function ContratacoesPage() {
+export const instant = false;
+export default function ContratacoesPage() {
+  return <Suspense fallback={<p className="p-5">Carregando contratações...</p>}><ContratacoesConteudo/></Suspense>;
+}
+async function ContratacoesConteudo() {
+  await connection();
   await requirePlatformAdminAal2();
   const admin = createAdminClient();
   const { data, error } = await admin.from("cestas_cobranca_pedidos")

@@ -3,8 +3,6 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { PLANOS, planoValido, precoCobranca } from "@/lib/planos/catalogo";
 import { cobrancaHabilitada, json, mp, SITE_COBRANCA } from "@/lib/cobranca/mercadopago";
 
-export const dynamic = "force-dynamic";
-export const runtime = "nodejs";
 type Pix = { id?: number; point_of_interaction?: { transaction_data?: { qr_code?: string; qr_code_base64?: string } } };
 type Sub = { id?: string; init_point?: string };
 export async function POST(req: Request) {

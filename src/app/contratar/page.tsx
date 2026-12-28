@@ -1,15 +1,19 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { planoValido } from "@/lib/planos/catalogo";
 import { cobrancaHabilitada } from "@/lib/cobranca/mercadopago";
 import CheckoutForm from "./CheckoutForm";
 
-export const dynamic = "force-dynamic";
 export const metadata = { title: "Contratar | Cestas APP", robots: { index: false, follow: false } };
 
-export default async function ContratarPage({ searchParams }: {
-  searchParams: Promise<{ plano?: string; ciclo?: string; pedido?: string }>;
-}) {
+type Props = { searchParams: Promise<{ plano?: string; ciclo?: string; pedido?: string }> };
+export default function ContratarPage(props: Props) {
+  return <Suspense fallback={<main className="min-h-screen bg-[#f3f8f4] p-8 text-[#123c28]">Carregando contratação...</main>}><ContratarConteudo {...props}/></Suspense>;
+}
+async function ContratarConteudo({ searchParams }: Props) {
+  await connection();
   const query = await searchParams;
   const plano = planoValido(query.plano) ? query.plano : "BASICO";
   return (
