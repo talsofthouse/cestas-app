@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, Crown, Layers3, Sparkles } from "lucide-react";
-import { ORDEM_PLANOS, PLANOS, formatarMensalidade } from "@/lib/planos/catalogo";
+import { ORDEM_PLANOS, PLANOS, formatarPrecoCobranca, type CicloCobranca } from "@/lib/planos/catalogo";
 
 const visual = {
   BASICO: { icon: Layers3, label: "Operação essencial", surface: "bg-white border-[#dbe5df]", header: "bg-[#edf5ef] text-[#174b31]", tag: "bg-white text-[#28513a]", button: "bg-[#174b31] text-white hover:bg-[#103c26]" },
@@ -14,6 +15,7 @@ export default function PlanosCarousel() {
   const track = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLElement | null)[]>([]);
   const [active, setActive] = useState(0);
+  const [ciclo, setCiclo] = useState<CicloCobranca>("mensal");
   const last = ORDEM_PLANOS.length - 1;
 
   function select(index: number) {
@@ -43,6 +45,13 @@ export default function PlanosCarousel() {
 
   return (
     <section aria-label="Planos de assinatura" aria-roledescription="carrossel" className="mx-auto w-full min-w-0 max-w-[1120px]">
+      <div className="mx-auto mb-5 grid w-full max-w-[420px] grid-cols-2 gap-1 rounded-2xl border border-[#dce7df] bg-white p-1.5">
+        {(["mensal", "anual"] as const).map(item => (
+          <button key={item} type="button" aria-pressed={ciclo === item} onClick={() => setCiclo(item)} className={`min-h-12 rounded-xl px-2 text-sm font-bold ${ciclo === item ? "bg-[#174b31] text-white" : "text-[#174b31]"}`}>
+            {item === "mensal" ? "Mensal" : "Anual · 2 meses grátis"}
+          </button>
+        ))}
+      </div>
       <div className="mx-auto grid w-full max-w-[420px] grid-cols-3 gap-1 rounded-[17px] border border-[#dce7df] bg-white/80 p-1.5">
         {ORDEM_PLANOS.map((codigo, index) => (
           <button type="button" key={codigo} aria-pressed={active === index} onClick={() => select(index)} className={`min-h-11 min-w-0 rounded-[12px] px-1 text-[13px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176f3c] sm:text-sm ${active === index ? "bg-[#174b31] text-white shadow-sm" : "text-[#43594b] hover:bg-[#edf5ef]"}`}>
@@ -68,8 +77,8 @@ export default function PlanosCarousel() {
                 </div>
                 <h2 className="mt-4 text-[29px] font-extrabold leading-tight tracking-[-.045em] sm:text-[34px]">{plano.nomeComercial}</h2>
                 <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0">
-                  <span className="text-[clamp(30px,8vw,40px)] font-extrabold leading-none tracking-[-.045em] tabular-nums">{formatarMensalidade(codigo)}</span>
-                  <span className="text-[13px] font-semibold opacity-80">/ mês</span>
+                  <span className="text-[clamp(30px,8vw,40px)] font-extrabold leading-none tracking-[-.045em] tabular-nums">{formatarPrecoCobranca(codigo, ciclo)}</span>
+                  <span className="text-[13px] font-semibold opacity-80">{ciclo === "anual" ? "/ ano" : "/ mês"}</span>
                 </div>
                 <p className="mt-3 text-[13px] font-medium leading-relaxed sm:text-sm">{plano.descricao}</p>
               </div>
@@ -84,7 +93,7 @@ export default function PlanosCarousel() {
                     </li>
                   ))}
                 </ul>
-                <a href="https://talsofthouse.com.br" target="_blank" rel="noopener noreferrer" aria-label={`Consultar contratação do plano ${plano.nomeComercial}`} className={`mt-6 flex min-h-12 items-center justify-center gap-2 rounded-[13px] px-3 text-center text-[13px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176f3c] ${v.button}`}>Consultar contratação <ArrowRight size={16} className="shrink-0"/></a>
+                <Link href={`/contratar?plano=${codigo}&ciclo=${ciclo}`} aria-label={`Contratar plano ${plano.nomeComercial}`}  className={`mt-6 flex min-h-12 items-center justify-center gap-2 rounded-[13px] px-3 text-center text-[13px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176f3c] ${v.button}`}>Contratar agora <ArrowRight size={16} className="shrink-0"/></Link>
               </div>
             </article>
           );
